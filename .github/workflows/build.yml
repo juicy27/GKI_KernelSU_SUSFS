@@ -417,6 +417,13 @@ jobs:
 
       - name: Remove Protected Exports
         uses: ./.github/actions/remove-protected-exports
+        
+   - name: Custom 300Hz Timer
+     shell: bash
+     working-directory: ${{ github.workspace }}/kernel/common
+     run: |
+       echo "CONFIG_HZ_300=y" >> wild_defconfig.fragment
+       echo "# CONFIG_HZ_250 is not set" >> wild_defconfig.fragment
 
       - name: Clean Kernel Flags
         uses: ./.github/actions/clean-kernel-flags
